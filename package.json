@@ -1,0 +1,38 @@
+{
+    "name": "kagero",
+    "version": "1.0.0",
+    "description": "Inertia.js proxy middleware for Hono.",
+    "license": "MIT",
+    "files": [
+        "src"
+    ],
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts",
+        "./laravel": "./src/laravel/index.ts",
+        "./laravel/service-worker": "./src/laravel/service-worker.ts",
+        "./laravel/worker": "./src/laravel/worker.ts",
+        "./root-view": "./src/root-view.ts",
+        "./service": "./src/service.ts",
+        "./service-worker": "./src/service-worker.ts",
+        "./worker": "./src/worker.ts"
+    },
+    "scripts": {
+        "deploy": "cf deploy",
+        "check": "cf workers types && vp check",
+        "format": "vp fmt"
+    },
+    "devDependencies": {
+        "@cloudflare/vite-plugin": "^2.2.0",
+        "cf": "^1.2.0",
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+        "vite-plus": "1.11.1"
+    },
+    "peerDependencies": {
+        "@hono/inertia": "^0.8.1",
+        "hono": "^5.0.3"
+    },
+    "overrides": {
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
+    }
+}
